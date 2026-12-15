@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Consultancy | Strategic Advisory & Executive Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#071221',
+                            900: '#0B1D36',
+                            800: '#132B4D',
+                            700: '#1D3E6B',
+                        },
+                        gold: {
+                            300: '#E8CF8E',
+                            400: '#DFC177',
+                            500: '#C5A059',
+                            600: '#A6823C',
+                        },
+                        ivory: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #E8CF8E 0%, #C5A059 50%, #A6823C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(197, 160, 89, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-white text-navy-900 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 flex items-center justify-center rounded border border-gold-500/40 bg-navy-950 p-1.5 group-hover:border-gold-400 transition">
+                        <!-- Custom Inline Monogram + Palm SVG -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E8CF8E"/>
+                                    <stop offset="50%" stop-color="#C5A059"/>
+                                    <stop offset="100%" stop-color="#A6823C"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Stylized Letter A -->
+                            <path d="M50 12L22 86H33L39.5 68H60.5L67 86H78L50 12ZM42.8 58L50 37.5L57.2 58H42.8Z" fill="url(#goldGrad)"/>
+                            <!-- Palm Leaves Accent -->
+                            <path d="M50 86C50 66 36 53 16 50C31 56 41 67 46 86H50Z" fill="#0B1D36" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                            <path d="M50 86C50 66 64 53 84 50C69 56 59 67 54 86H50Z" fill="#0B1D36" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                            <path d="M47 72C40 60 28 55 18 56" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M53 72C60 60 72 55 82 56" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-widest text-gold-400 leading-none">ALEXIS</span>
+                        <span class="text-[10px] sm:text-xs tracking-[0.28em] text-white/80 font-medium mt-1">CONSULTANCY</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-medium text-white/85 hover:text-gold-400 transition">Advisory Services</a>
+                    <a href="#about" class="text-sm font-medium text-white/85 hover:text-gold-400 transition">Our Firm</a>
+                    <a href="#methodology" class="text-sm font-medium text-white/85 hover:text-gold-400 transition">Approach</a>
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-semibold bg-gold-500 text-navy-950 rounded hover:bg-gold-400 transition shadow-sm">
+                        Book Consultation
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded hover:bg-navy-800 focus:outline-none" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-b border-gold-500/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#services" class="block py-2 text-base font-medium text-white/90 hover:text-gold-400">Advisory Services</a>
+            <a href="#about" class="block py-2 text-base font-medium text-white/90 hover:text-gold-400">Our Firm</a>
+            <a href="#methodology" class="block py-2 text-base font-medium text-white/90 hover:text-gold-400">Approach</a>
+            <a href="#contact" class="block w-full text-center py-3 mt-2 text-sm font-semibold bg-gold-500 text-navy-950 rounded">
+                Book Consultation
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-navy-900 pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Subtle Decorative Grid & Glow -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-navy-800 border border-gold-500/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                    <span class="text-xs font-semibold tracking-wider uppercase text-gold-300">Executive Strategy & Corporate Growth</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                    Clarity in Complex Markets. <span class="gold-gradient-text italic">Precision</span> in Execution.
+                </h1>
+                
+                <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                    Alexis Consultancy partners with ambitious leaders and organizations to architect sustainable growth, streamline operations, and navigate high-stakes strategic transformations.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold rounded text-center transition shadow-lg">
+                        Schedule an Executive Briefing
+                    </a>
+                    <a href="#services" class="px-8 py-4 bg-transparent border border-white/25 hover:border-gold-400 text-white hover:text-gold-300 font-medium rounded text-center transition">
+                        Explore Practice Areas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">15+ Yrs</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Advisory Leadership</p>
+                </div>
+                <div>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">98%</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Client Retention Rate</p>
+                </div>
+                <div>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">$450M+</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Enterprise Value Unlocked</p>
+                </div>
+                <div>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">Global</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Cross-Border Reach</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">Practice Areas</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Tailored Advisory Solutions</h2>
+                <div class="w-16 h-0.5 bg-gold-500 mx-auto mt-4"></div>
+                <p class="mt-4 text-slate-600">
+                    We deliver actionable strategies grounded in rigorous commercial analysis and hands-on executive experience.
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Corporate Strategy & Growth</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Market entry roadmaps, competitive positioning, and long-term capital allocation frameworks designed to capture durable market share.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Operational Excellence</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Process re-engineering, supply chain resilience, and margin optimization to eliminate bottlenecks and elevate organizational agility.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Governance & Leadership</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Board advisory, executive alignment, and change management programs that empower leadership teams to execute with conviction.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Financial & M&A Advisory</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Commercial due diligence, post-merger integration, and capital restructuring to safeguard value through complex transactions.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Digital Transformation</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Modernizing legacy workflows and integrating data-driven decision systems that future-proof enterprise operations.
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/60 transition shadow-sm hover:shadow-md group">
+                    <div class="w-12 h-12 rounded bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900">Risk & Regulatory Strategy</h3>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Proactive compliance frameworks and enterprise risk mitigation tailored to evolving regional and international standards.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-900 p-10 rounded-xl border border-gold-500/30 gold-border-glow text-center relative overflow-hidden">
+                        <div class="w-28 h-28 mx-auto mb-6">
+                            <!-- Emblem -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 12L22 86H33L39.5 68H60.5L67 86H78L50 12ZM42.8 58L50 37.5L57.2 58H42.8Z" fill="url(#goldGrad)"/>
+                                <path d="M50 86C50 66 36 53 16 50C31 56 41 67 46 86H50Z" fill="#0B1D36" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                                <path d="M50 86C50 66 64 53 84 50C69 56 59 67 54 86H50Z" fill="#0B1D36" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                                <path d="M47 72C40 60 28 55 18 56" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M53 72C60 60 72 55 82 56" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold tracking-widest text-gold-400">ALEXIS</h3>
+                        <p class="text-xs tracking-[0.32em] text-white/80 uppercase mt-1">Consultancy</p>
+                        <div class="w-12 h-0.5 bg-gold-500/50 mx-auto my-6"></div>
+                        <blockquote class="font-serif italic text-lg text-slate-200 leading-relaxed">
+                            "True strategic advantage is built where disciplined analysis meets decisive leadership."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-600">About Alexis Consultancy</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">
+                        Trusted Counsel for Defining Business Moments
+                    </h2>
+                    <p class="mt-6 text-slate-600 leading-relaxed">
+                        Founded on the principles of intellectual rigor, discretion, and measurable impact, <strong>Alexis Consultancy</strong> serves as a dedicated strategic partner to founders, chief executives, and institutional boards.
+                    </p>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Unlike traditional firms that rely on standardized playbooks, we embed directly with your leadership team to diagnose root challenges, align stakeholders, and oversee implementation until results are reflected on your balance sheet.
+                    </p>
+
+                    <div id="methodology" class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-slate-200">
+                        <div>
+                            <span class="font-serif text-2xl font-bold text-gold-600">01. Diagnose</span>
+                            <p class="text-xs text-slate-600 mt-1">Deep financial and operational audit to uncover hidden leverage.</p>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold text-gold-600">02. Architect</span>
+                            <p class="text-xs text-slate-600 mt-1">Bespoke strategic roadmap with clear milestones and KPIs.</p>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold text-gold-600">03. Execute</span>
+                            <p class="text-xs text-slate-600 mt-1">Hands-on advisory support through full-scale deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-navy-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Details -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-gold-400">Initiate a Dialogue</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">
+                        Partner With Alexis Consultancy
+                    </h2>
+                    <p class="mt-4 text-slate-300 leading-relaxed">
+                        Every engagement begins with a confidential discovery briefing. Share your objectives below, and a senior partner will respond within one business day.
+                    </p>
+
+                    <div class="mt-8 space-y-5">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-slate-400">Executive Desk</p>
+                                <p class="text-white font-medium mt-0.5">contact@alexisconsultancy.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-slate-400">Confidentiality</p>
+                                <p class="text-white font-medium mt-0.5">Strict NDA protection available upon request</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <form id="consultation-form" class="bg-navy-950 p-8 sm:p-10 rounded-xl border border-gold-500/25 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Full Name *</label>
+                                <input type="text" id="name" required placeholder="e.g., Jordan Vance"
+                                    class="w-full px-4 py-3 rounded bg-navy-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Corporate Email *</label>
+                                <input type="email" id="email" required placeholder="jordan@company.com"
+                                    class="w-full px-4 py-3 rounded bg-navy-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="organization" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Organization</label>
+                                <input type="text" id="organization" placeholder="Company or Institution"
+                                    class="w-full px-4 py-3 rounded bg-navy-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Primary Focus</label>
+                                <select id="service"
+                                    class="w-full px-4 py-3 rounded bg-navy-900 border border-slate-700 text-white focus:outline-none focus:border-gold-500 transition">
+                                    <option value="Corporate Strategy">Corporate Strategy & Growth</option>
+                                    <option value="Operational Excellence">Operational Excellence</option>
+                                    <option value="Governance & Leadership">Governance & Leadership</option>
+                                    <option value="Financial & M&A">Financial & M&A Advisory</option>
+                                    <option value="Digital Transformation">Digital Transformation</option>
+                                    <option value="Other">Other Strategic Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Brief Overview of Objectives *</label>
+                            <textarea id="message" rows="4" required placeholder="How can Alexis Consultancy support your upcoming initiatives?"
+                                class="w-full px-4 py-3 rounded bg-navy-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold rounded transition shadow-lg">
+                            Request Confidential Consultation
+                        </button>
+
+                        <!-- Confirmation Message -->
+                        <div id="form-success" class="hidden p-4 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-sm text-center">
+                            Thank you. Your inquiry has been logged for <strong>Alexis Consultancy</strong>. Our advisory desk will contact you shortly.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/10 py-12 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-serif text-lg font-bold tracking-widest text-gold-400">ALEXIS</span>
+                <span class="text-xs tracking-[0.25em] text-white/70 uppercase">Consultancy</span>
+            </div>
+            <p>&copy; <span id="year"></span> Alexis Consultancy. All Rights Reserved.</p>
+            <div class="flex space-x-6">
+                <a href="#services" class="hover:text-gold-400 transition">Services</a>
+                <a href="#about" class="hover:text-gold-400 transition">About</a>
+                <a href="#contact" class="hover:text-gold-400 transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set current year automatically
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile navigation toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Handle form submission smoothly
+        const form = document.getElementById('consultation-form');
+        const successMsg = document.getElementById('form-success');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successMsg.classList.remove('hidden');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
